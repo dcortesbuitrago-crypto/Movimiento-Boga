@@ -25,21 +25,23 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      /* Fondo para computador / pantallas amplias */
       background-image: url("fondo.jpg");
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
     }
 
-    /* En celular: llena todo el alto sin deformar y centra bien las prendas */
+    /* Fondo vertical para celular */
     @media (max-width: 768px) {
       body {
+        background-image: url("fondo-cel.jpg");
         background-size: cover;
-        background-position: 50% 45%;
+        background-position: center center;
       }
     }
 
-    /* Capa oscura muy ligera para mantener el alto contraste del texto */
+    /* Capa oscura suave para dar contraste sin ocultar las prendas */
     body::before {
       content: "";
       position: fixed;
