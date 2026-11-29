@@ -24,16 +24,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background-image:
-        linear-gradient(to right, rgba(34, 197, 94, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 197, 94, 0.05) 1px, transparent 1px);
-      background-size: 40px 40px;
+      position: relative;
+      background-image: url("fondo.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
+    /* Capa oscura encima del fondo para que el texto y el contador resalten */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 7, 7, 0.55);
+      z-index: 0;
+    }
+
+    /* CAMBIA EL ANCHO AQUÍ:
+       - Web / escritorio: max-width: 860px;
+       - Historia vertical 9:16: max-width: 400px; */
     .poster {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 860px;
-      background-color: #0c0c0c;
+      background-color: rgba(10, 10, 10, 0.72);
       border: 2px solid #242424;
       padding: 48px 24px;
       text-align: center;
@@ -41,6 +56,19 @@
       flex-direction: column;
       align-items: center;
       gap: 36px;
+    }
+
+    /* Símbolo del local en la parte superior derecha */
+    .store-logo {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid #22c55e;
+      background: #000000;
     }
 
     .badge {
@@ -82,14 +110,14 @@
     }
 
     .box {
-      background: #141414;
+      background: rgba(20, 20, 20, 0.9);
       border: 2px solid #262626;
       padding: 18px 8px;
     }
 
     .box.sec {
       border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.08);
+      background: rgba(34, 197, 94, 0.14);
     }
 
     .num {
@@ -147,7 +175,7 @@
       align-items: center;
       gap: 8px;
       border: 1.5px solid #22c55e;
-      background: rgba(34, 197, 94, 0.1);
+      background: rgba(34, 197, 94, 0.14);
       color: #22c55e;
       padding: 6px 14px;
       font-size: 13px;
@@ -163,6 +191,12 @@
     }
 
     @media (max-width: 500px) {
+      .store-logo {
+        width: 56px;
+        height: 56px;
+        top: 12px;
+        right: 12px;
+      }
       .countdown {
         gap: 8px;
       }
@@ -176,6 +210,8 @@
 <body>
 
   <main class="poster">
+    <img src="logo.jpg" alt="BOGA COLECCION" class="store-logo" />
+
     <header>
       <div class="badge">OFFICIAL DROP • BOGOTÁ</div>
       <h1 class="title">MOVIMIENTO BOGA</h1>
@@ -214,8 +250,11 @@
   </main>
 
   <script>
-  
-    const FECHA_DROP = "2026-12-15T20:00:00";
+    // =========================================================
+    // CONFIGURA AQUÍ LA FECHA Y HORA EXACTA DE TU LANZAMIENTO
+    // Formato: "AAAA-MM-DDTHH:MM:SS-05:00" (hora Colombia)
+    // =========================================================
+    const FECHA_DROP = "2026-12-15T20:00:00-05:00";
 
     const targetDate = new Date(FECHA_DROP).getTime();
 
