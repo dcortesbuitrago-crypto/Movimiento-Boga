@@ -16,7 +16,7 @@
     }
 
     body {
-      background-color: #070707;
+      background-color: #000000;
       color: #ffffff;
       font-family: 'Space Grotesk', sans-serif;
       min-height: 100vh;
@@ -25,12 +25,18 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      /* Imagen de fondo en toda la pantalla */
       background-image: url("fondo.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      background-attachment: fixed;
+    }
+
+    /* En celular: muestra la foto completa sin recortar las prendas laterales */
+    @media (max-width: 768px) {
+      body {
+        background-size: contain;
+        background-position: center;
+      }
     }
 
     /* Oscurecimiento suave global para dar contraste sin ocultar las prendas */
@@ -38,7 +44,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(7, 7, 7, 0.28);
+      background: rgba(0, 0, 0, 0.25);
       z-index: 0;
     }
 
@@ -71,7 +77,7 @@
       object-fit: cover;
       border-radius: 50%;
       border: 1.5px solid #22c55e;
-      background: rgba(0, 0, 0, 0.75);
+      background: #000000;
     }
 
     .badge {
@@ -122,7 +128,7 @@
 
     .box.sec {
       border-color: #22c55e;
-      background: rgba(20, 45, 28, 0.45);
+      background: rgba(20, 45, 28, 0.65);
     }
 
     .num {
@@ -258,10 +264,9 @@
 
   <script>
     // =========================================================
-    // CONFIGURA AQUÍ LA FECHA Y HORA EXACTA DE TU LANZAMIENTO
-    // Formato: "AAAA-MM-DDTHH:MM:SS-05:00" (hora Colombia)
+    // MARTES 1 DE DICIEMBRE DE 2026 A LAS 12:00 PM (HORA COLOMBIA)
     // =========================================================
-    const FECHA_DROP = "2026-12-15T20:00:00-05:00";
+    const FECHA_DROP = "2026-12-01T12:00:00-05:00";
 
     const targetDate = new Date(FECHA_DROP).getTime();
 
