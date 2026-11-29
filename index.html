@@ -25,18 +25,19 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      /* Cambia "fondo.jpg" por el nombre exacto de tu imagen de fondo en GitHub */
       background-image: url("fondo.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
     }
 
-    /* Capa oscura encima del fondo para que el texto y el contador resalten */
+    /* Capa oscura suave para que se vea la imagen de fondo sin perder lectura */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(7, 7, 7, 0.55);
+      background: rgba(7, 7, 7, 0.35);
       z-index: 0;
     }
 
@@ -48,7 +49,7 @@
       z-index: 1;
       width: 100%;
       max-width: 860px;
-      background-color: rgba(10, 10, 10, 0.72);
+      background-color: rgba(10, 10, 10, 0.52);
       border: 2px solid #242424;
       padding: 48px 24px;
       text-align: center;
@@ -210,6 +211,7 @@
 <body>
 
   <main class="poster">
+    <!-- Cambia "logo.jpg" por el nombre exacto de tu símbolo en GitHub -->
     <img src="logo.jpg" alt="BOGA COLECCION" class="store-logo" />
 
     <header>
