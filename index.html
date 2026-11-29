@@ -27,24 +27,24 @@
       position: relative;
       background-image: url("fondo.jpg");
       background-size: cover;
-      background-position: center;
+      background-position: center center;
       background-repeat: no-repeat;
     }
 
-    /* En celular: muestra la foto completa sin recortar las prendas laterales */
+    /* En celular: llena todo el alto sin deformar y centra bien las prendas */
     @media (max-width: 768px) {
       body {
-        background-size: contain;
-        background-position: center;
+        background-size: cover;
+        background-position: 50% 45%;
       }
     }
 
-    /* Oscurecimiento suave global para dar contraste sin ocultar las prendas */
+    /* Capa oscura muy ligera para mantener el alto contraste del texto */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.16);
       z-index: 0;
     }
 
@@ -99,7 +99,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow: 5px 5px 0px #15803d, 0 8px 24px rgba(0, 0, 0, 0.85);
+      text-shadow: 5px 5px 0px #15803d, 0 8px 24px rgba(0, 0, 0, 0.9);
       margin-bottom: 12px;
     }
 
@@ -120,15 +120,15 @@
     }
 
     .box {
-      background: rgba(14, 14, 14, 0.65);
-      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 14, 14, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.25);
       padding: 18px 8px;
       backdrop-filter: blur(2px);
     }
 
     .box.sec {
       border-color: #22c55e;
-      background: rgba(20, 45, 28, 0.65);
+      background: rgba(20, 45, 28, 0.62);
     }
 
     .num {
@@ -165,7 +165,7 @@
 
     .footer {
       width: 100%;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
       padding-top: 18px;
       display: flex;
       align-items: center;
@@ -180,7 +180,7 @@
       letter-spacing: 2.5px;
       color: #d4d4d8;
       text-transform: uppercase;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .handle {
